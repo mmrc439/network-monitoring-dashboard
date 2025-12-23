@@ -1,0 +1,12 @@
+mode: real
+
+devices:
+  - name: home-router
+    ip_address: 192.168.1.1
+    site: Home
+    device_type: router
+
+  - name: work-laptop
+    ip_address: 192.168.1.50
+    site: Home
+    device_type: server

@@ -1,0 +1,58 @@
+# Network Monitor - Quick Test Configuration
+# ==========================================
+# 
+# This is a ready-to-use config for testing real device monitoring
+# using public DNS servers (no local network setup required).
+#
+# To use:
+# 1. Replace backend/devices.yml with this file
+# 2. Run: docker compose down && docker compose up --build
+#
+# ==========================================
+
+mode: real
+
+ping:
+  count: 3
+  timeout: 2
+  interval: 2
+
+devices:
+  # Google Public DNS
+  - name: google-dns-primary
+    ip_address: 8.8.8.8
+    site: Google
+    device_type: server
+
+  - name: google-dns-secondary
+    ip_address: 8.8.4.4
+    site: Google
+    device_type: server
+
+  # Cloudflare DNS
+  - name: cloudflare-dns-primary
+    ip_address: 1.1.1.1
+    site: Cloudflare
+    device_type: server
+
+  - name: cloudflare-dns-secondary
+    ip_address: 1.0.0.1
+    site: Cloudflare
+    device_type: server
+
+  # Quad9 DNS
+  - name: quad9-dns
+    ip_address: 9.9.9.9
+    site: Quad9
+    device_type: server
+
+  # OpenDNS
+  - name: opendns-primary
+    ip_address: 208.67.222.222
+    site: OpenDNS
+    device_type: server
+
+  - name: opendns-secondary
+    ip_address: 208.67.220.220
+    site: OpenDNS
+    device_type: server

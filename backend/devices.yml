@@ -1,0 +1,98 @@
+# Network Monitor - Device Configuration
+# ========================================
+# 
+# Define your real network devices here to enable live monitoring.
+# If this file is empty or all devices are commented out, demo mode will be used.
+#
+# INSTRUCTIONS:
+# 1. Uncomment and edit the example devices below, OR
+# 2. Add your own devices following the same format
+#
+# REQUIRED FIELDS:
+#   - name: Unique identifier for the device
+#   - ip_address: IP address to ping
+#   - site: Location/data center name
+#
+# OPTIONAL FIELDS:
+#   - device_type: router, switch, firewall, server (default: router)
+#   - enabled: true/false (default: true)
+#
+# ========================================
+
+# Monitoring mode: "auto", "real", or "demo"
+# - auto: Use real monitoring if devices defined, otherwise demo
+# - real: Only monitor real devices (fails if none defined)  
+# - demo: Always use simulated data
+mode: auto
+
+# Ping settings
+ping:
+  count: 3          # Number of pings per check
+  timeout: 2        # Timeout in seconds per ping
+  interval: 2       # Seconds between monitoring cycles
+
+# Define your devices below:
+devices: []
+
+# ========================================
+# EXAMPLE CONFIGURATIONS (uncomment to use)
+# ========================================
+
+# Example 1: Home Network
+# -----------------------
+# devices:
+#   - name: home-router
+#     ip_address: 192.168.1.1
+#     site: Home
+#     device_type: router
+#
+#   - name: home-nas
+#     ip_address: 192.168.1.100
+#     site: Home
+#     device_type: server
+#
+#   - name: google-dns
+#     ip_address: 8.8.8.8
+#     site: Internet
+#     device_type: server
+
+# Example 2: Office Network
+# -------------------------
+# devices:
+#   - name: office-gateway
+#     ip_address: 10.0.0.1
+#     site: Office-HQ
+#     device_type: router
+#
+#   - name: office-switch-1
+#     ip_address: 10.0.0.2
+#     site: Office-HQ
+#     device_type: switch
+#
+#   - name: office-firewall
+#     ip_address: 10.0.0.254
+#     site: Office-HQ
+#     device_type: firewall
+
+# Example 3: Quick Test (Public DNS servers)
+# ------------------------------------------
+# devices:
+#   - name: google-dns-primary
+#     ip_address: 8.8.8.8
+#     site: Google
+#     device_type: server
+#
+#   - name: google-dns-secondary
+#     ip_address: 8.8.4.4
+#     site: Google
+#     device_type: server
+#
+#   - name: cloudflare-dns
+#     ip_address: 1.1.1.1
+#     site: Cloudflare
+#     device_type: server
+#
+#   - name: quad9-dns
+#     ip_address: 9.9.9.9
+#     site: Quad9
+#     device_type: server

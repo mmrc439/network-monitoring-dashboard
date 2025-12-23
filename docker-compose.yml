@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      - DEMO_INTERVAL_SECONDS=${DEMO_INTERVAL_SECONDS:-2}
+      - METRICS_RETENTION_HOURS=${METRICS_RETENTION_HOURS:-24}
+      - DATABASE_URL=sqlite:///./data/network_monitor.db
+    volumes:
+      - backend_data:/app/data
+      - ./backend/devices.yml:/app/devices.yml:ro  # Mount config file
+    cap_add:
+      - NET_RAW  # Required for ICMP ping
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=${VITE_API_URL:-http://localhost:8000}
+        - VITE_WS_URL=${VITE_WS_URL:-ws://localhost:8000}
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_data:
